@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head id = "head">
+    <title>Login</title>
+    <h:outputStylesheet name="css/style.css"/>
+</h:head>
+
+<h:body id = "body">
+    <h1> Enter Login and Password </h1>
+    <hr/>
+    <h:form id="login">
+        Login: <br/>
+        <h:inputText id="loginname" value="#{sessionData.currentUser.loginname}" required="true">
+        </h:inputText><br/>
+        
+        Password: <br/>
+        <h:inputSecret id="password" value="#{sessionData.currentUser.password}" required="true">
+        </h:inputSecret><br/>
+        
+        <h:commandButton id="attemptLogin" value="Log in" action="#{newLogin.login()}"/><br/>
+        
+        <h:message for="attemptLogin" styleClass="message"/><br/>
+    </h:form>
+    <hr/>
+</h:body>
+</html>
